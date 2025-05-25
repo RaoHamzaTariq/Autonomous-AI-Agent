@@ -10,7 +10,6 @@ logger = logging.getLogger(__name__)
 
 
 @tool
-@log_io
 def python_repl_tool(
     code: Annotated[
         str, "The python code to execute to do further analysis or calculation."

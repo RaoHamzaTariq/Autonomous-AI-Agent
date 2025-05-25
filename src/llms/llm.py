@@ -22,7 +22,14 @@ def get_llm_by_type(llm_type: str) -> LLM:
         )
         return llm_advanced
     elif llm_type == "vision":
-        return LLM_CONFIG["vision"]
+        llm_vision = ChatGoogleGenerativeAI(
+            model="gemini-pro-vision",
+            google_api_key=GOOGLE_API_KEY,
+            temperature=0.5,
+            max_tokens=1024,
+            top_p=0.95,
+        )
+        return llm_vision
     else:
         raise ValueError(f"Invalid LLM type: {llm_type}")
 
