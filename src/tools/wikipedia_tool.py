@@ -2,9 +2,9 @@ from langchain.tools import BaseTool
 from langchain.tools import WikipediaQueryRun
 from langchain.utilities import WikipediaAPIWrapper
 
-class BrowserTool(BaseTool):
-    name: str = "browser"
-    description: str = "Placeholder browser tool"
+class WikipediaTool(BaseTool):
+    name: str = "wikipedia"
+    description: str = "Wikipedia tool"
 
     def _run(self, instruction: str) -> str:
         # Initialize the Wikipedia API wrapper
@@ -14,14 +14,14 @@ class BrowserTool(BaseTool):
         wikipedia_tool = WikipediaQueryRun(api_wrapper=wiki_wrapper)
 
         response = wikipedia_tool.invoke(instruction)
-        return response.content
+        return response
 
     async def _arun(self, instruction: str) -> str:
         return self._run(instruction)
 
-browser_tool = BrowserTool()
-print(browser_tool.name, browser_tool.description)
-print(browser_tool.invoke("What is the capital of France?"))
+wikipedia_tool = WikipediaTool()
+print(wikipedia_tool.name, wikipedia_tool.description)
+print(wikipedia_tool.invoke("What is the capital of France?"))
 
 
 

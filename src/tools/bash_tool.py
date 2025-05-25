@@ -45,6 +45,6 @@ def bash_tool(
 
 if __name__ == "__main__":
     # Example: Replace this with your actual command
-    command = "uv run browser.py"
+    command = "uv run web_browser.py"
     result = bash_tool.invoke(command)
     print(result)
