@@ -13,6 +13,5 @@ langchain-experimental
 json-repair
 streamlit
 pytest
-pytest-cov
 wikipedia
-selenium 
+selenium
